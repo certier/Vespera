@@ -26,6 +26,8 @@ int main() {
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/a.jar:/tmp/extra.jar"],"jvmArgs":[],"gameArgs":[]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/\u0000jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/\u0000x"],"jvmArgs":[],"gameArgs":[]})", config, error));
+    CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[],"renderer":"gl4es"})", config, error));
+    CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[],"logFd":3})", config, error));
     std::string oversized = valid;
     oversized.append(1024 * 1024, ' ');
     CHECK(!vespera::parse_launch_config(oversized, config, error));
