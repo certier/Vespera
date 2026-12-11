@@ -1,5 +1,6 @@
 #include "vespera/jvm_bootstrap.hpp"
 #include <cstdint>
+#include <filesystem>
 #include <map>
 #include <utility>
 #include <variant>
@@ -14,6 +15,10 @@ class Parser {
 public:
     explicit Parser(const std::string& input) : input_(input) {}
     bool parse(Value& value, std::string& error) {
+        if (input_.size() > 1024 * 1024) {
+            error = "config exceeds 1 MiB";
+            return false;
+        }
         skip();
         if (!read_value(value, 0)) { error = error_ + " at byte " + std::to_string(pos_); return false; }
         skip();
@@ -148,6 +153,7 @@ bool required_string(const Value::Object& object, const char* key, std::string& 
     const Value* value = member(object, key);
     if (!value || !std::holds_alternative<std::string>(value->data)) { error = std::string("missing or non-string field: ") + key; return false; }
     out = std::get<std::string>(value->data);
+    if (out.find('\0') != std::string::npos) { error = std::string("NUL byte in field: ") + key; return false; }
     if (out.empty()) { error = std::string("empty field: ") + key; return false; }
     return true;
 }
@@ -156,7 +162,9 @@ bool string_array(const Value::Object& object, const char* key, std::vector<std:
     if (!value || !std::holds_alternative<Value::Array>(value->data)) { error = std::string("missing or non-array field: ") + key; return false; }
     for (const auto& item : std::get<Value::Array>(value->data)) {
         if (!std::holds_alternative<std::string>(item.data)) { error = std::string("non-string element in: ") + key; return false; }
-        out.push_back(std::get<std::string>(item.data));
+        const auto& text = std::get<std::string>(item.data);
+        if (text.find('\0') != std::string::npos) { error = std::string("NUL byte in array field: ") + key; return false; }
+        out.push_back(text);
     }
     return true;
 }
@@ -173,9 +181,21 @@ bool parse_launch_config(const std::string& json, LaunchConfig& out, std::string
         !string_array(object, "classpath", class_path_entries, error) ||
         !string_array(object, "jvmArgs", parsed.jvm_args, error) ||
         !string_array(object, "gameArgs", parsed.game_args, error)) return false;
+    if (!std::filesystem::path(parsed.java_home).is_absolute()) {
+        error = "javaHome must be an absolute app-private path"; return false;
+    }
+    if (parsed.main_class.find('/') != std::string::npos || parsed.main_class.find('\\\\') != std::string::npos) {
+        error = "mainClass must use a Java binary class name, not a path"; return false;
+    }
     if (class_path_entries.empty()) { error = "classpath must contain at least one jar path"; return false; }
     for (const auto& entry : class_path_entries) {
         if (entry.empty()) { error = "classpath contains an empty path"; return false; }
+        if (!std::filesystem::path(entry).is_absolute()) {
+            error = "each classpath entry must be an absolute app-private path"; return false;
+        }
+        if (entry.find(':') != std::string::npos) {
+            error = "classpath entry contains the ':' path-list separator"; return false;
+        }
         if (!parsed.class_path.empty()) parsed.class_path.push_back(':');
         parsed.class_path += entry;
     }
