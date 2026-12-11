@@ -9,3 +9,4 @@ ID | Priority | Status | Acceptance
 - T-106 | Should | TODO | Reproducible benchmark harness with launch/frame/memory/thermal metrics.
 - T-107 | Must | DOING | Proposed strict JNI v1 contract documented in engine/INTERFACE.md; waiting for AGENT-B approval and app-side :game process integration. Android execution and integration tests remain open.
 - T-108 | Must | DOING | Resolve Android app-namespace JRE loading without relying on private Bionic symbols; prove exact JLI/JVM transitive dependencies on API 26+ for arm64-v8a and x86_64 (ADR-007).
+- T-109 | Should | DONE (tool added; real JRE audit pending) | Add static Android JRE ELF auditor for ABI, JLI_Launch export, DT_NEEDED and RPATH/RUNPATH; synthetic-fixture unit tests cover correct runtime, wrong ABI, missing JLI export and symlink escape cases. Real ARM64/x86_64 JRE reports remain TODO.
