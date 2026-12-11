@@ -7,7 +7,18 @@
 #include <type_traits>
 #include <string>
 namespace {
-jstring make_result(JNIEnv* env, const std::string& message) { return env->NewStringUTF(message.c_str()); }
+std::string to_jni_ascii(const std::string& message) {
+    std::string safe;
+    safe.reserve(message.size());
+    for (const unsigned char byte : message) {
+        safe.push_back(byte >= 0x20 && byte <= 0x7e ? static_cast<char>(byte) : '?');
+    }
+    return safe;
+}
+jstring make_result(JNIEnv* env, const std::string& message) {
+    const std::string safe = to_jni_ascii(message);
+    return env->NewStringUTF(safe.c_str());
+}
 }
 extern "C" JNIEXPORT jstring JNICALL
 Java_dev_vespera_engine_NativeEngine_nativeLaunch(JNIEnv* env, jobject, jstring config_json) {
