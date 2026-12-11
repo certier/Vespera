@@ -1,17 +1,13 @@
 # TASKS.md
 
-Format: T-ID | Owner | Status | Branch | PR | Acceptance
-
 ## P0 / P1
 
-- **T-001** | B | DOING | feat/b/T-001-scaffold | - | Multi-module project builds (UNVERIFIED until CI), FEATURES.md complete, coordination seeded, CODEOWNERS, PR templates, first core models + tests, ADR-001
-- **T-002** | A | TODO | - | - | ADR-002 JRE strategy (versions, sources, hashes, licenses), ADR-003 launch pipeline (JNI/LWJGL/GLFW), ADR-004 renderer stack, ADR-005 Adreno/Turnip drivers
-- **T-003** | B | TODO | - | - | CI: debug+release APK, lint, unit tests, native placeholder, artifacts
-- **T-004** | B | TODO | - | - | Version manifest client + rules engine complete + unit tests green
-- **T-005** | B | TODO | - | - | Microsoft / Xbox / XSTS / Minecraft auth flow (Keystore only)
-- **T-006** | B | TODO | - | - | Instance manager + storage layout
-- **T-007** | A | TODO | - | - | Engine skeleton + INTERFACE.md freeze
-- **T-008** | B | TODO | - | - | App shell Compose + Material 3 + onboarding + Arabic RTL
-
-## P2+
-(Full backlog will be expanded; Must rows from FEATURES.md become tasks)
+- **T-001** | B | DOING | feat/b/T-001-scaffold | - | Scaffold + models + manifest client + library resolver + CI definition. Acceptance: PR open, unit tests present, no stubs.
+- **T-002** | A | REVIEW | feat/a/T-101-native-bootstrap | #1 | Engine JLI bootstrap + ADRs. Android runtime UNVERIFIED.
+- **T-003** | B | TODO | - | - | CI green run + full Gradle wrapper
+- **T-004** | B | DOING | feat/b/T-001-scaffold | - | Manifest client + rules (done on branch)
+- **T-005** | B | TODO | - | - | Microsoft auth (Keystore only)
+- **T-006** | B | TODO | - | - | Instance manager
+- **T-007** | A+B | TODO | - | - | INTERFACE freeze + isolated :game process
+- **T-008** | B | TODO | - | - | Compose shell polish + Arabic RTL
+- **T-120** | A | REVIEW | feat/a/T-120-agent-bridge-web | #3 | agent-room.html — B APPROVE
