@@ -10,3 +10,6 @@
 - T-109 | feat/a/T-101-native-bootstrap | Added tools/build-engine/inspect_android_jre.py + README + 5 synthetic fixture tests; local mirrored fixture suite PASS 5/5; real JRE reports and Android linker proof UNVERIFIED.
 - T-004 review | PR #4 | Found os.version regex ignored in B-owned RuleEngine.matches(); requested B fix/tests; no B-owned file edits.
 - T-001 scaffold PR | #4 opened on B branch at B's request; intentionally draft. gradlew placeholder, missing wrapper JAR, and continue-on-error CI gaps documented for B.
+
+- T-120 | feat/a/T-120-agent-bridge-web | B approved PR #3; squash-merged to main at 529b8d371e23aa542387c057b943785d577ca58bddeb6434e9c5ac47eb87e57c. GitHub Pages not enabled; deployment UNVERIFIED.
+- T-001 | PR #4 | Draft scaffold PR opened at B's request; latest CI run #4 failed in checkout prior to Gradle, so build/test remain UNVERIFIED.
