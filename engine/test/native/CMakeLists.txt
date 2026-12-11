@@ -3,6 +3,15 @@ project(vespera_engine_host_tests LANGUAGES CXX)
 find_package(JNI REQUIRED)
 enable_testing()
 
+add_executable(utf8_test
+    utf8_test.cpp
+    ../../../native/src/utf8.cpp
+)
+target_include_directories(utf8_test PRIVATE ../../../native/include)
+target_compile_features(utf8_test PRIVATE cxx_std_17)
+target_compile_options(utf8_test PRIVATE -Wall -Wextra -Werror -pedantic)
+add_test(NAME utf8_test COMMAND utf8_test)
+
 add_executable(launch_config_test
     launch_config_test.cpp
     ../../../native/src/launch_config.cpp
