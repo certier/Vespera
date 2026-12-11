@@ -20,7 +20,7 @@ The JLI result is not conflated with Android process exit or crash status. Signa
 
 ## Exact v1 JSON
 
-The current parser accepts exactly these five top-level fields and rejects unknown fields. JSON input is limited to 1 MiB. All path values must be absolute app-private paths. Embedded NUL bytes are rejected.
+The current parser accepts exactly these five top-level fields and rejects unknown fields. JSON input is limited to 1 MiB. All path values must be absolute. The app-side caller is responsible for supplying paths beneath its app-private storage root; native v1 checks absoluteness and delimiter safety but does not independently prove storage ownership. Embedded NUL bytes are rejected.
 
 ```json
 {
@@ -43,9 +43,9 @@ Field contract:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `javaHome` | non-empty string | Absolute root of a fully installed, ABI-matched Android JRE; must contain `release` and the expected JLI/JVM libraries. |
+| `javaHome` | non-empty string | Absolute root of a fully installed, ABI-matched Android JRE; must contain `release` and the expected JLI/JVM libraries. Must not contain `:`. Caller must ensure it is within app-private storage. |
 | `mainClass` | non-empty string | Java binary class name, not a slash-separated path. |
-| `classpath` | non-empty string array | Ordered absolute paths. Each item must not contain the ':' classpath-list separator. Native code joins entries with ':'. |
+| `classpath` | non-empty string array | Ordered absolute paths. Each item must not contain the `:` classpath-list separator. Native code joins entries with `:`. Caller must ensure all entries are within app-private storage. |
 | `jvmArgs` | string array | JVM options only. Classpath options and `-Djava.class.path` are reserved for the engine. |
 | `gameArgs` | string array | Exact main-class arguments, preserved as argv elements without shell parsing. |
 
