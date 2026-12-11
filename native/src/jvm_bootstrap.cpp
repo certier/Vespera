@@ -116,9 +116,10 @@ int launch_jvm(const LaunchConfig& config, std::string& error) {
     for (const auto& argument : arguments) { storage.emplace_back(argument.begin(), argument.end()); storage.back().push_back('\0'); }
     std::vector<char*> argv; argv.reserve(storage.size());
     for (auto& argument : storage) argv.push_back(argument.data());
+    const int argc = static_cast<int>(argv.size());
     argv.push_back(nullptr);
     log(Level::Info, "VesperaJLI", "Launching Java " + full_version + " main=" + config.main_class);
-    const jint result = jli_launch(static_cast<int>(argv.size()), argv.data(), 0, nullptr, 0, nullptr,
+    const jint result = jli_launch(argc, argv.data(), 0, nullptr, 0, nullptr,
                                    full_version.c_str(), dot_version.c_str(), "java", "openjdk",
                                    JNI_FALSE, JNI_TRUE, JNI_FALSE, 0);
     if (result != 0) error = "JLI_Launch returned exit code " + std::to_string(result);
