@@ -70,6 +70,32 @@ else:
         with self.assertRaises(InspectionError):
             inspect_runtime(self.root, "arm64-v8a", str(self.readelf))
 
+    def test_external_symlink_is_not_reported_as_bundled(self):
+        external = self.root.parent / (self.root.name + "-outside.so")
+        external.touch()
+        helper = self.lib / "libruntime-helper.so"
+        helper.unlink()
+        helper.symlink_to(external)
+        try:
+            report = inspect_runtime(self.root, "arm64-v8a", str(self.readelf))
+            dependencies = report["dependency_audit"]
+            self.assertNotIn("libruntime-helper.so", dependencies["runtime_bundled"])
+            self.assertIn("libruntime-helper.so", dependencies["external_not_resolved_by_this_tool"])
+        finally:
+            external.unlink(missing_ok=True)
+
+    def test_rejects_jli_symlink_that_escapes_runtime(self):
+        external = self.root.parent / (self.root.name + "-outside-jli.so")
+        external.touch()
+        jli = self.lib / "jli" / "libjli.so"
+        jli.unlink()
+        jli.symlink_to(external)
+        try:
+            with self.assertRaises(InspectionError):
+                inspect_runtime(self.root, "arm64-v8a", str(self.readelf))
+        finally:
+            external.unlink(missing_ok=True)
+
 
 if __name__ == "__main__":
     unittest.main()
