@@ -207,7 +207,7 @@ bool parse_launch_config(const std::string& json, LaunchConfig& out, std::string
     for (const auto& entry : class_path_entries) {
         if (entry.empty()) { error = "classpath contains an empty path"; return false; }
         if (!std::filesystem::path(entry).is_absolute()) {
-            error = "each classpath entry must be an absolute app-private path"; return false;
+            error = "each classpath entry must be an absolute path"; return false;
         }
         if (entry.find(':') != std::string::npos) {
             error = "classpath entry contains the ':' path-list separator"; return false;
