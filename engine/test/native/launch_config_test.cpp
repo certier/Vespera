@@ -25,12 +25,12 @@ int main() {
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["relative.jar"],"jvmArgs":[],"gameArgs":[]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/a.jar:/tmp/extra.jar"],"jvmArgs":[],"gameArgs":[]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre:evil","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[]})", config, error));
-    CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":["\u0000"]})", config, error));
-    CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":["\u0000"]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[],"renderer":"gl4es"})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[],"logFd":3})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"com/example/Main","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"com\\example\\Main","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[]})", config, error));
+    CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/\u0000jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":[]})", config, error));
+    CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/\u0000x"],"jvmArgs":[],"gameArgs":[]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":["-Dname=\u0000"],"gameArgs":[]})", config, error));
     CHECK(!vespera::parse_launch_config(R"({"javaHome":"/data/jre","mainClass":"M","classpath":["/data/game/x"],"jvmArgs":[],"gameArgs":["\u0000"]})", config, error));
     std::string oversized = valid;
