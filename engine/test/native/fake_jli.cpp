@@ -6,6 +6,7 @@ extern "C" JNIEXPORT jint JNICALL JLI_Launch(
     const char* program_name, const char* launcher_name,
     jboolean java_args, jboolean cp_wildcard, jboolean javaw, jint ergo) {
     const char* expected[] = {"java", "-Xmx256m", "-cp", "/tmp/vespera-game.jar", "example.Main", "--username", "Player One"};
+    if (argv == nullptr || argv[argc] != nullptr) return 90;
     if (argc != 7 || std::strcmp(full_version, "21.0.5") != 0 ||
         std::strcmp(dot_version, "21") != 0 || std::strcmp(program_name, "java") != 0 ||
         std::strcmp(launcher_name, "openjdk") != 0 || java_args != JNI_FALSE ||
