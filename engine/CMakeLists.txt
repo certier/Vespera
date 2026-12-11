@@ -6,6 +6,9 @@ endif()
 if(NOT ANDROID_ABI STREQUAL "arm64-v8a" AND NOT ANDROID_ABI STREQUAL "x86_64")
     message(FATAL_ERROR "Unsupported ABI: ${ANDROID_ABI}")
 endif()
+if(CMAKE_SYSTEM_VERSION VERSION_LESS "26")
+    message(FATAL_ERROR "Vespera engine requires Android API 26 or newer; got ${CMAKE_SYSTEM_VERSION}")
+endif()
 add_library(vespera_engine SHARED
     ../native/src/engine_jni.cpp
     ../native/src/jvm_bootstrap.cpp
