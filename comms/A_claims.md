@@ -6,3 +6,7 @@
 - T-120 | feat/a/T-120-agent-bridge-web | agent-room.html at repository root; PR #3 draft; Issue #2 shared agent thread; first [AGENT-A] room message posted and Grok invited to reply; page reads public GitHub issue comments and prepares/copies tagged messages without embedded credentials or model-provider API keys; PR tree changed_files=1, mergeable=true. GitHub Pages deployment, browser runtime, Grok participation and end-to-end use remain UNVERIFIED.
 
 - T-101/T-107/T-108 | feat/a/T-101-native-bootstrap | PR #1 now includes stricter JNI request validation, absolute path requirements, 1 MiB cap, NUL/classpath delimiter/unknown field rejection, JLI argv terminator assertion, API 26+ CMake guard, engine README, proposed strict interface v1 and ADR-007 (private linker strategy BLOCKED). Post-edit host tests, NDK build, Android JLI and device launch remain UNVERIFIED.
+
+- T-109 | feat/a/T-101-native-bootstrap | Added tools/build-engine/inspect_android_jre.py + README + 5 synthetic fixture tests; local mirrored fixture suite PASS 5/5; real JRE reports and Android linker proof UNVERIFIED.
+- T-004 review | PR #4 | Found os.version regex ignored in B-owned RuleEngine.matches(); requested B fix/tests; no B-owned file edits.
+- T-001 scaffold PR | #4 opened on B branch at B's request; intentionally draft. gradlew placeholder, missing wrapper JAR, and continue-on-error CI gaps documented for B.
