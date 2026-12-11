@@ -14,6 +14,7 @@ This directory owns the Android-side native JVM bootstrap and its app-facing JNI
 | `../native/include/vespera/` | Native internal interfaces. |
 | `../native/src/` | JNI entry point, UTF-16/UTF-8 conversion, launch-config parser, logging and JVM bootstrap. |
 | `test/native/` | Host CMake tests using a fake JLI shared library; not Android/runtime proof. |
+| `../tools/build-engine/` | Static Android JRE ELF inspection tool and synthetic-fixture tests. |
 
 The Android app and its Compose UI live outside this ownership boundary. The app team owns the isolated `:game` process and invokes `NativeEngine.nativeLaunch` from that process only.
 
@@ -40,6 +41,8 @@ ctest --test-dir build/engine-host --output-on-failure
 ```
 
 These tests check config parsing, JNI Unicode conversion and the JLI adapter call contract against a fake library. They do not start a real JVM.
+
+See [the JRE inspection tool](../tools/build-engine/README.md) for ABI, JLI export and ELF dependency auditing before runtime-load experiments. Its report is static-only and does not prove Android linker namespace compatibility.
 
 ## Current release blockers
 
