@@ -20,6 +20,8 @@ The JLI result is not conflated with Android process exit or crash status. Signa
 
 ## Exact v1 JSON
 
+The Kotlin `String` input is UTF-16. JNI reads it with `GetStringChars` and converts it to standard UTF-8 before JSON parsing; unpaired surrogates are rejected. Native result strings are ASCII-safe before being passed to `NewStringUTF` (which expects Modified UTF-8).
+
 The current parser accepts exactly these five top-level fields and rejects unknown fields. JSON input is limited to 1 MiB. All path values must be absolute. The app-side caller is responsible for supplying paths beneath its app-private storage root; native v1 checks absoluteness and delimiter safety but does not independently prove storage ownership. Embedded NUL bytes are rejected.
 
 ```json
