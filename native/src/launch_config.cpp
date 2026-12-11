@@ -174,6 +174,19 @@ bool parse_launch_config(const std::string& json, LaunchConfig& out, std::string
     if (!parser.parse(root, error)) return false;
     if (!std::holds_alternative<Value::Object>(root.data)) { error = "root must be an object"; return false; }
     const auto& object = std::get<Value::Object>(root.data);
+    static const char* const supported_fields[] = {
+        "javaHome", "mainClass", "classpath", "jvmArgs", "gameArgs"
+    };
+    for (const auto& field : object) {
+        bool supported = false;
+        for (const char* name : supported_fields) {
+            if (field.first == name) { supported = true; break; }
+        }
+        if (!supported) {
+            error = "unsupported launch config field: " + field.first;
+            return false;
+        }
+    }
     LaunchConfig parsed;
     std::vector<std::string> class_path_entries;
     if (!required_string(object, "javaHome", parsed.java_home, error) ||
