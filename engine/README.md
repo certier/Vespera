@@ -12,7 +12,7 @@ This directory owns the Android-side native JVM bootstrap and its app-facing JNI
 | `adr/` | Architecture decisions and unresolved platform constraints. |
 | `kotlin/dev/vespera/engine/` | Thin Kotlin JNI declaration owned by the engine side. |
 | `../native/include/vespera/` | Native internal interfaces. |
-| `../native/src/` | JNI entry point, launch-config parser, logging and JVM bootstrap. |
+| `../native/src/` | JNI entry point, UTF-16/UTF-8 conversion, launch-config parser, logging and JVM bootstrap. |
 | `test/native/` | Host CMake tests using a fake JLI shared library; not Android/runtime proof. |
 
 The Android app and its Compose UI live outside this ownership boundary. The app team owns the isolated `:game` process and invokes `NativeEngine.nativeLaunch` from that process only.
@@ -39,7 +39,7 @@ cmake --build build/engine-host --parallel
 ctest --test-dir build/engine-host --output-on-failure
 ```
 
-These tests check config parsing and the JLI adapter call contract against a fake library. They do not start a real JVM.
+These tests check config parsing, JNI Unicode conversion and the JLI adapter call contract against a fake library. They do not start a real JVM.
 
 ## Current release blockers
 
