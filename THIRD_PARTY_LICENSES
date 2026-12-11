@@ -1,0 +1,8 @@
+# Third-Party Licenses
+
+(This file will be populated as dependencies are added. Every dependency must have its license recorded here before merge.)
+
+## Planned
+- Kotlin / AndroidX / Compose → Apache-2.0
+- OkHttp / Moshi or kotlinx.serialization → Apache-2.0
+- Native renderers / drivers → record per component (Mesa, ANGLE, GL4ES, adrenotools, etc.)

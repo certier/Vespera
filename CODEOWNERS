@@ -1,0 +1,16 @@
+# CODEOWNERS
+/engine/ @certier
+/native/ @certier
+/renderers/ @certier
+/drivers/ @certier
+/jre/ @certier
+/tools/build-engine/ @certier
+/benchmarks/ @certier
+
+/app/ @certier
+/core/ @certier
+/ui/ @certier
+/.github/ @certier
+/docs/ @certier
+/tools/release/ @certier
+/coordination/ @certier
