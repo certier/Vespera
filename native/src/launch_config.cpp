@@ -184,7 +184,7 @@ bool parse_launch_config(const std::string& json, LaunchConfig& out, std::string
     if (!std::filesystem::path(parsed.java_home).is_absolute()) {
         error = "javaHome must be an absolute app-private path"; return false;
     }
-    if (parsed.main_class.find('/') != std::string::npos || parsed.main_class.find('\\\\') != std::string::npos) {
+    if (parsed.main_class.find('/') != std::string::npos || parsed.main_class.find('\\') != std::string::npos) {
         error = "mainClass must use a Java binary class name, not a path"; return false;
     }
     if (class_path_entries.empty()) { error = "classpath must contain at least one jar path"; return false; }
