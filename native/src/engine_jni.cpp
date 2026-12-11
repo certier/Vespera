@@ -1,7 +1,10 @@
 #include "vespera/jvm_bootstrap.hpp"
 #include "vespera/log.hpp"
+#include "vespera/utf8.hpp"
 #include <jni.h>
 #include <exception>
+#include <cstdint>
+#include <type_traits>
 #include <string>
 namespace {
 jstring make_result(JNIEnv* env, const std::string& message) { return env->NewStringUTF(message.c_str()); }
@@ -9,10 +12,20 @@ jstring make_result(JNIEnv* env, const std::string& message) { return env->NewSt
 extern "C" JNIEXPORT jstring JNICALL
 Java_dev_vespera_engine_NativeEngine_nativeLaunch(JNIEnv* env, jobject, jstring config_json) {
     if (config_json == nullptr) return make_result(env, "ERROR: configJson is null");
-    const char* chars = env->GetStringUTFChars(config_json, nullptr);
-    if (chars == nullptr) return make_result(env, "ERROR: unable to read configJson");
-    const std::string json(chars);
-    env->ReleaseStringUTFChars(config_json, chars);
+    static_assert(sizeof(jchar) == sizeof(std::uint16_t), "JNI jchar must be 16 bits");
+    const jsize length = env->GetStringLength(config_json);
+    if (length < 0 || static_cast<std::size_t>(length) > 1024 * 1024) {
+        return make_result(env, "ERROR[config]: config exceeds 1 MiB");
+    }
+    const jchar* chars = env->GetStringChars(config_json, nullptr);
+    if (chars == nullptr) return nullptr;
+    std::string json;
+    std::string conversion_error;
+    const bool converted = vespera::utf16_to_utf8(
+        reinterpret_cast<const std::uint16_t*>(chars),
+        static_cast<std::size_t>(length), json, conversion_error);
+    env->ReleaseStringChars(config_json, chars);
+    if (!converted) return make_result(env, "ERROR[config]: " + conversion_error);
     try {
         vespera::LaunchConfig config;
         std::string error;
