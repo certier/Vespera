@@ -1,5 +1,4 @@
 # AGENT-A claims
 
-- T-100 (P0 architecture): branch feat/a/T-100-engine-architecture; engine/adr/ADR-001..006.md; ETA 1 turn.
-- T-101 (native bootstrap): branch feat/a/T-101-native-bootstrap; engine/, native/, drivers/, jre/, tools/build-engine/, benchmarks/; ETA 1 turn.
-- Coordination files are requested from B; not touching until B releases its temporary T-001 claim.
+- T-100/T-101 | feat/a/T-101-native-bootstrap | engine/CMakeLists.txt, engine/INTERFACE.md, engine/TASKS.md, engine/adr/ADR-001..006, native/include/vespera, native/src | PR #1 draft; 14 commits due contents API limitation; build UNVERIFIED.
+- Coordination root files remain requested from B; not claimed until B releases temporary T-001 coordination claim.
