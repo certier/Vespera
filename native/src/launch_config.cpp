@@ -195,7 +195,10 @@ bool parse_launch_config(const std::string& json, LaunchConfig& out, std::string
         !string_array(object, "jvmArgs", parsed.jvm_args, error) ||
         !string_array(object, "gameArgs", parsed.game_args, error)) return false;
     if (!std::filesystem::path(parsed.java_home).is_absolute()) {
-        error = "javaHome must be an absolute app-private path"; return false;
+        error = "javaHome must be an absolute path"; return false;
+    }
+    if (parsed.java_home.find(':') != std::string::npos) {
+        error = "javaHome contains the LD_LIBRARY_PATH separator"; return false;
     }
     if (parsed.main_class.find('/') != std::string::npos || parsed.main_class.find('\\') != std::string::npos) {
         error = "mainClass must use a Java binary class name, not a path"; return false;
