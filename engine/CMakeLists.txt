@@ -14,6 +14,7 @@ add_library(vespera_engine SHARED
     ../native/src/jvm_bootstrap.cpp
     ../native/src/launch_config.cpp
     ../native/src/log.cpp
+    ../native/src/utf8.cpp
 )
 target_include_directories(vespera_engine PRIVATE ../native/include)
 target_compile_features(vespera_engine PRIVATE cxx_std_17)
