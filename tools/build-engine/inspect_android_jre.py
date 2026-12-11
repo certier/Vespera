@@ -139,6 +139,13 @@ def inspect_runtime(home: Path, abi: str, readelf: str) -> dict[str, Any]:
 
     version = parse_java_version(home)
     library_root, jli, jvm = locate_layout(home, abi)
+    try:
+        jli = jli.resolve().relative_to(home)
+        jvm = jvm.resolve().relative_to(home)
+    except ValueError as exc:
+        raise InspectionError("JLI/JVM symlink escapes the JRE home") from exc
+    jli = home / jli
+    jvm = home / jvm
 
     headers: dict[Path, dict[str, str]] = {}
     dynamics: dict[Path, dict[str, list[str]]] = {}
@@ -157,8 +164,17 @@ def inspect_runtime(home: Path, abi: str, readelf: str) -> dict[str, Any]:
     # explicitly unresolved; this tool does not guess the device's linker policy.
     library_index: dict[str, list[Path]] = {}
     for candidate in home.rglob("*.so"):
-        if candidate.is_file():
-            library_index.setdefault(candidate.name, []).append(candidate.resolve())
+        if not candidate.is_file():
+            continue
+        resolved = candidate.resolve()
+        try:
+            resolved.relative_to(home)
+        except ValueError:
+            # A symlink that escapes the extracted runtime is not bundled.
+            continue
+        bucket = library_index.setdefault(candidate.name, [])
+        if resolved not in bucket:
+            bucket.append(resolved)
 
     queue: deque[Path] = deque((jli.resolve(), jvm.resolve()))
     inspected: set[Path] = set()
