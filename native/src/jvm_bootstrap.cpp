@@ -72,7 +72,7 @@ bool build_argv(const LaunchConfig& config, std::vector<std::string>& args, std:
     for (const auto& option : config.jvm_args) {
         if (option == "-cp" || option == "-classpath" || option == "--class-path" ||
             option.rfind("--class-path=", 0) == 0 || option.rfind("-Djava.class.path=", 0) == 0) {
-            error = "classpath must be supplied only through classPath"; return false;
+            error = "classpath must be supplied only through the classpath array"; return false;
         }
         if (option.find('\0') != std::string::npos) { error = "NUL byte in JVM option"; return false; }
         args.push_back(option);
@@ -116,6 +116,7 @@ int launch_jvm(const LaunchConfig& config, std::string& error) {
     for (const auto& argument : arguments) { storage.emplace_back(argument.begin(), argument.end()); storage.back().push_back('\0'); }
     std::vector<char*> argv; argv.reserve(storage.size());
     for (auto& argument : storage) argv.push_back(argument.data());
+    argv.push_back(nullptr);
     log(Level::Info, "VesperaJLI", "Launching Java " + full_version + " main=" + config.main_class);
     const jint result = jli_launch(static_cast<int>(argv.size()), argv.data(), 0, nullptr, 0, nullptr,
                                    full_version.c_str(), dot_version.c_str(), "java", "openjdk",
