@@ -183,7 +183,7 @@ bool parse_launch_config(const std::string& json, LaunchConfig& out, std::string
             if (field.first == name) { supported = true; break; }
         }
         if (!supported) {
-            error = "unsupported launch config field: " + field.first;
+            error = "unsupported launch config field";
             return false;
         }
     }
